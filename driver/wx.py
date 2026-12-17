@@ -576,16 +576,19 @@ class Wx:
             if self.Notice is not None:
                 self.Notice()
 
-            # 监听页面导航事件
+            # 登录后不一定跳到 cgi-bin/home：部分账号会被重定向到 /wxamp/... 沙箱等带 token 的页面。
+            def _is_logged_in_url(url: str) -> bool:
+                if "mp.weixin.qq.com" not in url or "loginpage" in url:
+                    return False
+                return "token=" in url or "cgi-bin/home" in url or "/wxamp/" in url
+
             def handle_frame_navigated(frame):
                 current_url = frame.url
-                if self.WX_HOME in current_url:
-                    print(f"登录成功，正在获取cookie和token...")
+                if _is_logged_in_url(current_url):
+                    print(f"登录成功，正在获取cookie和token... ({current_url.split('?')[0]})")
             page.on('framenavigated', handle_frame_navigated)
-            # 只等待主页面跳转到公众平台首页，
-            # 不能用 wait_for_event("framenavigated")：页面内的快捷登录iframe
-            # 加载时也会触发该事件，导致未扫码就误判为登录成功
-            await page.wait_for_url(lambda url: "cgi-bin/home" in url, timeout=5*60 * 1000)
+            # 等待登录后的任意带 token 页面；不能只等 cgi-bin/home（部分账号跳到 /wxamp/...）
+            await page.wait_for_url(_is_logged_in_url, timeout=5*60 * 1000)
 
             from .success import setStatus
             with self._login_lock:
@@ -776,9 +779,21 @@ class Wx:
             return False
             
     def check_lock(self, timeout: int = 300) -> bool:
-        if not os.path.exists(self.wx_login_url):
+        if not os.path.exists(self.lock_file_path):
             return False
-        return True
+        try:
+            with open(self.lock_file_path, "r") as f:
+                content = f.read().strip()
+            parts = content.split("|")
+            pid = int(parts[0])
+            started_at = float(parts[1])
+            if time.time() - started_at > timeout or not psutil.pid_exists(pid):
+                self._force_release_lock()
+                return False
+            return True
+        except Exception:
+            self._force_release_lock()
+            return False
     def set_lock(self):
         """创建锁定文件，写入当前进程PID和时间戳"""
         os.makedirs(os.path.dirname(self.lock_file_path), exist_ok=True)
