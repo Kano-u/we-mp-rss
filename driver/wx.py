@@ -533,7 +533,8 @@ class Wx:
             # 清理现有资源
             self.cleanup_resources()
 
-            self.controller = PlaywrightController()
+            # 微信公众平台登录页会被反爬请求头/脚本干扰，二维码无法渲染；扫码登录使用普通浏览器模式。
+            self.controller = PlaywrightController(apply_anti_crawler=False)
             # 初始化浏览器控制器
             driver = self.controller
             # 启动浏览器并打开微信公众平台
