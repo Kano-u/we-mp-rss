@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { withBase } from '@/utils/base'
 import { ExportTags, ImportTags } from '@/api/export'
 import { listTags, deleteTag } from '@/api/tagManagement'
 import type { Tag } from '@/types/tagManagement'
@@ -180,7 +181,7 @@ onMounted(() => {
           <a-table-column title="操作">
             <template #cell="{ record }">
               <a-space>
-                <a-link type="primary" target="_blank" :href="`/feed/tag/${record.id}.rss`">
+                <a-link type="primary" target="_blank" :href="withBase(`feed/tag/${record.id}.rss`)">
                   订阅
                 </a-link>
                 <a-button type="text" @click="$router.push(`/tags/edit/${record.id}`)">

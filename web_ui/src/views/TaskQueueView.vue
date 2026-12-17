@@ -220,6 +220,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { withBase } from '@/utils/base'
 import { Message } from '@arco-design/web-vue'
 import {
   IconRefresh,
@@ -292,7 +293,7 @@ let refreshTimer: number | null = null
 const getWsUrl = () => {
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
   const host = window.location.host
-  const apiBase = '/api/v1/wx'
+  const apiBase = withBase('api/v1/wx')
   const token = getToken()
   const tokenParam = token ? `?token=${encodeURIComponent(token)}` : ''
   return `${protocol}//${host}${apiBase}/task-queue/ws${tokenParam}`

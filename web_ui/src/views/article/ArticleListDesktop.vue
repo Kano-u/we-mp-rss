@@ -350,6 +350,7 @@
 
 <script setup lang="ts">
 import { Avatar } from '@/utils/constants'
+import { withBase } from '@/utils/base'
 import { translatePage, setCurrentLanguage } from '@/utils/translate';
 import { ref, onMounted, h, nextTick, watch, computed, resolveComponent } from 'vue'
 import axios from 'axios'
@@ -611,7 +612,7 @@ const columns = computed(() => {
             h(isRead ? IconCheck : IconClose)
           ]),
           h('a', {
-            href: issourceUrl.value ? record.url || '#' : "/views/article/" + record.id,
+            href: issourceUrl.value ? record.url || '#' : withBase('views/article/' + record.id),
             title: record.title,
             target: '_blank',
             style: {
@@ -965,12 +966,12 @@ const openRssFeed = () => {
     search = "/search/" + searchText.value;
   }
   if (!activeMpId.value) {
-    window.open(`/feed${search}/all.${format}`, '_blank')
+    window.open(withBase(`feed${search}/all.${format}`), '_blank')
     return
   }
   const activeMp = mpList.value.find(item => item.id === activeMpId.value)
   if (activeMp) {
-    window.open(`/feed${search}/${activeMpId.value}.${format}`, '_blank')
+    window.open(withBase(`feed${search}/${activeMpId.value}.${format}`), '_blank')
   }
 }
 
@@ -1314,7 +1315,7 @@ const fetchMpList = async () => {
       mpList.value.unshift({
         id: FEATURED_MP_ID,
         name: FEATURED_MP_NAME,
-        avatar: '/static/logo.svg',
+        avatar: withBase('static/logo.svg'),
         mp_intro: '用户手动添加的精选文章',
         article_count: 0,
         status: 1
@@ -1323,7 +1324,7 @@ const fetchMpList = async () => {
       mpList.value.unshift({
         id: '',
         name: '全部',
-        avatar: '/static/logo.svg',
+        avatar: withBase('static/logo.svg'),
         mp_intro: '显示所有公众号文章',
         article_count: res.total || 0,
         status: 1

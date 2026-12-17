@@ -116,6 +116,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, inject } from 'vue'
+import { withBase } from '@/utils/base'
 import { Message } from '@arco-design/web-vue'
 import { getSysInfo } from '@/api/sysInfo'
 
@@ -154,7 +155,7 @@ const switchAccount = async () => {
   switching.value = true
   try {
     // 调用切换账号 API
-    const response = await fetch('/api/v1/wx/auth/switch', {
+    const response = await fetch(withBase('api/v1/wx/auth/switch'), {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${localStorage.getItem('token')}`

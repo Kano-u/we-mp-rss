@@ -180,6 +180,7 @@
 
 <script setup lang="ts">
 import { formatDateTime,formatTimestamp } from '@/utils/date'
+import { withBase } from '@/utils/base'
 import { Avatar } from '@/utils/constants'
 import { ref, onMounted, computed, watch } from 'vue'
 import { IconCheck, IconClose, IconStop, IconPlayArrow, IconCopy, IconStar, IconStarFill } from '@arco-design/web-vue/es/icon'
@@ -430,7 +431,7 @@ const fetchMpList = async (isLoadMore = false) => {
         mpList.value.unshift({
           id: '',
           name: '全部',
-          avatar: '/static/logo.svg',
+          avatar: withBase('static/logo.svg'),
           mp_intro: '显示所有公众号文章',
           status: 1
         })

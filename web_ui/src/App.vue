@@ -136,8 +136,8 @@
         </a-space>
       </div>
       <div class="header-right" v-if="hasLogined">
-        <a-link href="/views/home" target="_blank" style="margin-right: 20px;">Views</a-link>
-        <a-link href="/api/docs" target="_blank" style="margin-right: 20px;">Docs</a-link>
+        <a-link :href="withBase('views/home')" target="_blank" style="margin-right: 20px;">Views</a-link>
+        <a-link :href="withBase('api/docs')" target="_blank" style="margin-right: 20px;">Docs</a-link>
         <a-link href="https://gitee.com/rachel_os/we-mp-rss" target="_blank" style="margin-right: 20px;">Gitee</a-link>
         <a-link href="https://github.com/rachelos/we-mp-rss" target="_blank" style="margin-right: 20px;">GitHub</a-link>
         <a-tooltip content="GitHub或者Google账户注册登录，获得首月5美元奖励。注册180+天的GitHub账户还可以解锁每月5美元的额度赠送。" position="bottom">
@@ -256,6 +256,7 @@
 
 <script setup lang="ts">
 import translate from 'i18n-jsautotranslate'
+import { withBase } from '@/utils/base'
 import { ref,watchEffect, computed, onMounted, watch, provide } from 'vue'
 import { Modal } from '@arco-design/web-vue/es/modal'
 import {getSysInfo} from '@/api/sysInfo'
@@ -322,7 +323,7 @@ const fetchWereadStatus = async () => {
 // 提供给子页面（如微信读书管理页）在扫码成功后刷新顶栏授权状态
 provide('refreshWereadStatus', fetchWereadStatus)
 const appTitle = computed(() => import.meta.env.VITE_APP_TITLE || '微信公众号订阅助手')
-const logo = ref("/static/logo.svg")
+const logo = ref(withBase("static/logo.svg"))
 const router = useRouter()
 const route = useRoute()
 const collapsed = ref(false)

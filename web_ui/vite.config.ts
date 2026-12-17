@@ -21,7 +21,7 @@ export default defineConfig(({ command, mode }) => {
       __VUE_PROD_DEVTOOLS__: 'false',
     },
     // 基础路径配置
-    base: command === "serve" ? "/" : "/",
+    base: command === "serve" ? "/" : "/rss/",
     // 开发服务器配置
     // 构建配置
     build: {

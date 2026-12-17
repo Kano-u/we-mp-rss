@@ -88,6 +88,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { withBase } from '@/utils/base'
 import { useRouter } from 'vue-router'
 import { Message, Modal } from '@arco-design/web-vue'
 import { addSubscription,AddSubscriptionParams, searchBiz,getSubscriptionInfo } from '@/api/subscription'
@@ -96,7 +97,7 @@ const router = useRouter()
 const loading = ref(false)
 const isFetching = ref(false)
 const searchResults = ref([])
-const avatar_url = ref('/static/default-avatar.png')
+const avatar_url = ref(withBase('static/default-avatar.png'))
 const formRef = ref(null)
 const form = ref({
   name: '',

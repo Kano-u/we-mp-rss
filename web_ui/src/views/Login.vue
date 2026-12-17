@@ -67,7 +67,7 @@
         <span class="divider">|</span>
         <a-link href="https://gitee.com/rachel_os/we-mp-rss" target="_blank">Gitee</a-link>
         <span class="divider">|</span>
-        <a-link href="/api/docs" target="_blank">Docs</a-link>
+        <a-link :href="withBase('api/docs')" target="_blank">Docs</a-link>
       </div>
     </div>
   </div>
@@ -75,6 +75,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { withBase } from '@/utils/base'
 import { useRouter } from 'vue-router'
 import { Message } from '@arco-design/web-vue'
 import { login } from '@/api/auth'

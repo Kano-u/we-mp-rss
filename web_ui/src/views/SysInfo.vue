@@ -110,6 +110,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
+import { withBase } from '@/utils/base';
 import { getSysInfo, refreshArticleStats } from "@/api/sysInfo";
 import type { SysInfo } from "@/api/sysInfo";
 import SystemResources from "@/components/SystemResources.vue";
@@ -130,7 +131,7 @@ const sysInfo = ref<SysInfo>({
     machine: "",
     processor: "",
   },
-  api_version: "/api/v1/wx",
+  api_version: withBase("/api/v1/wx"),
   core_version: "",
   latest_version: "",
   need_update: true,
