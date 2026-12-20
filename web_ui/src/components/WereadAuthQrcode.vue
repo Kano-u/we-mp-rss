@@ -77,6 +77,7 @@ import {
   completeWereadQrLogin,
 } from '@/api/weread'
 import { Message } from '@arco-design/web-vue'
+import { withBase } from '@/utils/base'
 
 const props = defineProps<{
   // 已有账号数量：用于提示「本次扫码将新增为第 N 个账号」。
@@ -120,7 +121,7 @@ const startAuth = async () => {
       return
     }
 
-    qrcodeUrl.value = codeUrl
+    qrcodeUrl.value = withBase(codeUrl)
     uid = res?.uid || ''
     loading.value = false
 
@@ -216,7 +217,7 @@ const refreshQrCode = async () => {
     const res = await getWereadQrCode() as any
     const codeUrl = res?.code
     if (codeUrl) {
-      qrcodeUrl.value = codeUrl
+      qrcodeUrl.value = withBase(codeUrl)
       uid = res?.uid || ''
       statusMsg.value = '等待扫码...'
       startPolling()

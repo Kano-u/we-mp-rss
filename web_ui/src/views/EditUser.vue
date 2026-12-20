@@ -30,7 +30,7 @@
                 <a-avatar :size="80">
                   <img 
                     v-if="form.avatar" 
-                    :src="form.avatar" 
+                    :src="withBase(form.avatar)" 
                     alt="avatar"
                     @error="handleImageError"
                   >
@@ -92,6 +92,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Message } from '@arco-design/web-vue'
 import { getUserInfo, updateUserInfo, uploadAvatar } from '@/api/user'
+import { withBase } from '@/utils/base'
 
 const router = useRouter()
 const loading = ref(false)
@@ -147,7 +148,7 @@ const handleUploadError = (error: Error) => {
 
 const handleImageError = (e: Event) => {
   const img = e.target as HTMLImageElement
-  img.src = '/default-avatar.png'
+  img.src = withBase('static/default-avatar.png')
 }
 
 const fetchUserInfo = async () => {

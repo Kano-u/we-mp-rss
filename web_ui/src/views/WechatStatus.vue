@@ -22,7 +22,7 @@
         <!-- 公众号基本信息 -->
         <div class="account-header">
           <a-avatar :size="80" class="account-avatar">
-            <img v-if="wxLoginInfo.ext_data?.wx_logo" :src="wxLoginInfo.ext_data.wx_logo" alt="公众号头像">
+            <img v-if="wxLoginInfo.ext_data?.wx_logo" :src="withBase(wxLoginInfo.ext_data.wx_logo)" alt="公众号头像">
             <icon-wechat v-else />
           </a-avatar>
           <div class="account-info">

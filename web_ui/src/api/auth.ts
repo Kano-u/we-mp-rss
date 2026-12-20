@@ -1,5 +1,6 @@
 import http from './http'
 import axios from 'axios'
+import { withBase } from '@/utils/base'
 import { Message } from '@arco-design/web-vue'
 export interface LoginParams {
   username: string
@@ -52,7 +53,7 @@ export const QRCode = () => {
           reject(new Error('获取二维码超时'));
           return;
         }
-        axios.head(res?.code).then(response => {
+        axios.head(withBase(res?.code)).then(response => {
           if(response.status==200){
             console.log(response)
             clearInterval(qrCodeIntervalId);

@@ -4,6 +4,7 @@ import { getFeedStatus } from '@/api/cascade'
 import type { FeedStatus } from '@/api/cascade'
 import { Message } from '@arco-design/web-vue'
 import { IconRefresh, IconUser } from '@arco-design/web-vue/es/icon'
+import { withBase } from '@/utils/base'
 
 const feedStatusColumns = [
   { title: '公众号', slotName: 'mp_info', dataIndex: 'mp_name', ellipsis: true, sortable: { sortDirections: ['ascend', 'descend'] } },
@@ -158,7 +159,7 @@ onMounted(() => {
           <div style="display: flex; align-items: center; gap: 10px;">
             <img
               v-if="record.mp_cover"
-              :src="record.mp_cover"
+              :src="withBase(record.mp_cover)"
               :alt="record.mp_name"
               style="width: 32px; height: 32px; border-radius: 4px; object-fit: cover;"
             />

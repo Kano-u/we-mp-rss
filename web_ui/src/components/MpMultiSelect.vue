@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { searchMps } from '@/api/subscription'
+import { withBase } from '@/utils/base'
 import type { MpItem } from '@/types/subscription'
 
 const formatCoverUrl = (url: string) => {
   if (!url) return ''
-  return url
+  return withBase(url)
 }
 
 const props = defineProps({

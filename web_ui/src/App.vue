@@ -160,7 +160,7 @@
         <a-dropdown position="br" trigger="click">
           <div class="user-info">
             <a-avatar :size="36">
-              <img v-if="userInfo.avatar" :src="userInfo.avatar" alt="avatar">
+              <img v-if="userInfo.avatar" :src="withBase(userInfo.avatar)" alt="avatar">
               <icon-user v-else />
             </a-avatar>
             <span class="username">{{ userInfo.username }}</span>
@@ -197,7 +197,7 @@
           <div class="wx-account-info" v-if="wxLoginInfo?.ext_data">
             <div class="wx-account-header">
               <a-avatar :size="64" class="wx-account-avatar">
-                <img v-if="wxLoginInfo.ext_data.wx_logo" :src="wxLoginInfo.ext_data.wx_logo" alt="公众号头像">
+                <img v-if="wxLoginInfo.ext_data.wx_logo" :src="withBase(wxLoginInfo.ext_data.wx_logo)" alt="公众号头像">
                 <icon-wechat v-else />
               </a-avatar>
               <div class="wx-account-name">{{ wxLoginInfo.ext_data.wx_app_name || '未知公众号' }}</div>

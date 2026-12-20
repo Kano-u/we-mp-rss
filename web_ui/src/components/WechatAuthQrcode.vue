@@ -34,6 +34,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { QRCode, checkQRCodeStatus } from '@/api/auth'
+import { withBase } from '@/utils/base'
 import { Message } from '@arco-design/web-vue'
 
 const emit = defineEmits(['success', 'error'])
@@ -53,7 +54,7 @@ const startAuth = async () => {
     
     // 获取二维码
     const res = await QRCode()
-    qrcodeUrl.value = res?.code
+    qrcodeUrl.value = withBase(res?.code || '')
     loading.value = false
 
     // 开始检查授权状态

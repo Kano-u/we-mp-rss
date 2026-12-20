@@ -52,7 +52,7 @@
         </a-form-item>
         <a-form-item label="封面图" field="mp_cover">
           <a-upload
-            action="/wx/mps/upload"
+            :action="withBase('api/v1/wx/user/upload')"
             :headers="headers"
             @success="handleUploadSuccess"
           />
@@ -73,6 +73,7 @@ import { ref, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { getSubscriptions, addSubscription, updateSubscription, deleteSubscription } from '@/api/subscription'
 import { getToken } from '@/utils/auth'
+import { withBase } from '@/utils/base'
 import { Message } from '@arco-design/web-vue'
 
 const router = useRouter()
@@ -166,7 +167,7 @@ const handlePageChange = (page) => {
 }
 
 const handleUploadSuccess = (file) => {
-  form.mp_cover = file.response.url
+  form.mp_cover = file.response?.data?.url || file.response?.url || ''
 }
 
 onMounted(() => {

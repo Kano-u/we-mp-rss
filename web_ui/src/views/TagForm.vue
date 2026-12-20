@@ -5,6 +5,7 @@ import { getTag, createTag, updateTag } from '@/api/tagManagement'
 import type { Tag, TagCreate } from '@/types/tagManagement'
 import { Message } from '@arco-design/web-vue'
 import { uploadFile } from '@/api/file'
+import { withBase } from '@/utils/base'
 import MpMultiSelect from '@/components/MpMultiSelect.vue'
 
 const route = useRoute()
@@ -85,7 +86,7 @@ const mpSelectorRef = ref<InstanceType<typeof MpMultiSelect> | null>(null)
 
 const handleImageError = (e: Event) => {
   const img = e.target as HTMLImageElement
-  img.src = '/default-cover.png'
+  img.src = withBase('static/logo.svg')
 }
 
 const handleSubmit = async () => {
@@ -153,7 +154,7 @@ onMounted(() => {
               <div class="cover-upload">
                 <img 
                   v-if="formModel.cover" 
-                  :src="formModel.cover" 
+                  :src="withBase(formModel.cover)" 
                   alt="cover"
                   @error="handleImageError"
                 />

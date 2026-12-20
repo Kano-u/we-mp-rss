@@ -70,7 +70,7 @@
       </template>
     </a-list>
     <template #footer>
-      <a-link href="/add-subscription" style="float:left;">
+      <a-link :href="withBase('add-subscription')" style="float:left;">
         <a-icon type="plus" />
         <span>添加订阅</span>
       </a-link>
@@ -108,6 +108,7 @@ const formatDate = (date: string | Date) => {
   return date ? dayjs(date).format('MM/DD') : ''
 }
 import { Avatar } from '@/utils/constants'
+import { withBase } from '@/utils/base'
 import { ref, onMounted } from 'vue'
 import { getArticles, getArticleDetail } from '@/api/article'
 import { getSubscriptions } from '@/api/subscription'

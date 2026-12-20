@@ -23,6 +23,7 @@ import { Message, Modal } from '@arco-design/web-vue';
 import { h, ref, onMounted, onBeforeUnmount } from 'vue';
 import { IconDownload, IconDelete } from '@arco-design/web-vue/es/icon';
 import { getExportRecords ,DeleteExportRecords} from '@/api/tools';
+import { withBase } from '@/utils/base';
 const isMobile = ref(window.innerWidth < 768);
 const handleResize = () => {
   isMobile.value = window.innerWidth < 768;
@@ -132,7 +133,7 @@ const formatDateTime = (dateTime: string | number): string => {
 // 下载文件
 const handleDownload = (record: any) => {
   if (record.download_url && record.download_url !== '#') {
-    window.open(record.download_url, '_blank');
+    window.open(withBase(record.download_url), '_blank');
   } else {
     Message.warning('下载链接不可用');
   }

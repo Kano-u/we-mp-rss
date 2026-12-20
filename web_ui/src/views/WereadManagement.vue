@@ -134,7 +134,7 @@
             class="book-card"
           >
             <div class="book-cover">
-              <img v-if="book.cover" :src="book.cover" :alt="book.title" />
+              <img v-if="book.cover" :src="withBase(book.cover)" :alt="book.title" />
               <div v-else class="book-cover-placeholder">
                 <icon-book />
               </div>
@@ -209,6 +209,7 @@ import {
   clearWereadCookie,
 } from '@/api/weread'
 import WereadAuthQrcode from '@/components/WereadAuthQrcode.vue'
+import { withBase } from '@/utils/base'
 
 // 状态
 const connectionStatus = ref<'idle' | 'loading' | 'success' | 'error'>('idle')
