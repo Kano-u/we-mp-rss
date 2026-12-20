@@ -7,7 +7,7 @@ import json
 #判断是否是有效登录 
 
 # 初始化全局变量（作为Redis不可用时的回退）
-WX_LOGIN_ED = False
+WX_LOGIN_ED = None  # None: unknown until derived from persisted wx.lic
 WX_LOGIN_INFO = None
 
 import threading
@@ -71,9 +71,30 @@ def getStatus():
         except Exception as e:
             print_warning(f"检查登录状态失败: {e}")
             pass
-    # 回退到全局变量
+    # 回退到全局变量；进程重启后首次读取时从持久化的 wx.lic 恢复登录态
     with login_lock:
+        if WX_LOGIN_ED is None:
+            WX_LOGIN_ED = _stored_login_valid()
         return WX_LOGIN_ED
+
+def _stored_login_valid() -> bool:
+    """根据 data/wx.lic 中持久化的 token/cookie 过期时间推断登录态。"""
+    import time as _time
+    try:
+        token_data = getLoginInfo()
+        if not token_data or not token_data.get("token"):
+            return False
+        expiry = token_data.get("expiry") or {}
+        expiry_ts = expiry.get("expiry_timestamp")
+        if isinstance(expiry_ts, (int, float)) and expiry_ts > 0:
+            return expiry_ts > _time.time()
+        remaining = expiry.get("remaining_seconds")
+        if remaining is not None:
+            return float(remaining) > 0
+        return True
+    except Exception:
+        return False
+
 def getLoginInfo():
     from driver.token import _get_token_data
     return _get_token_data()

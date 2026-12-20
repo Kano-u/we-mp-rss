@@ -32,5 +32,5 @@ def start_auth_service():
         if str(os.getenv('DEBUG',False))=="True":
             auth_task.add_cron_job(auth, "*/10 * * * *",tag="授权定时更新")
         else:
-            auth_task.add_cron_job(auth, "0 0 */1 * *",tag="授权定时更新")
+            auth_task.add_cron_job(auth, "23 9 * * *",tag="授权定时更新")
         auth_task.start()

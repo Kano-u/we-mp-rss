@@ -133,12 +133,12 @@ class PlaywrightController:
             # 补丁：支持 BROWSER_TYPE 环境变量，用户可强制指定 webkit/chromium/firefox，
             # 微信公众平台在 Windows 本地 Chrome 下经常触发反爬（QR 加载超时），
             # 此时设置 BROWSER_TYPE=webkit 可绕过。
+            CHROME_PATH = get_chrome_executable_path()
             _forced_browser = os.environ.get("BROWSER_TYPE", "").strip().lower()
             if _forced_browser in ("webkit", "chromium", "firefox", "msedge"):
                 self.browser_type = _forced_browser
                 print_info(f"通过 BROWSER_TYPE 强制使用浏览器: {self.browser_type}")
             else:
-                CHROME_PATH = get_chrome_executable_path()
                 if CHROME_PATH:
                     self.browser_type = "chromium"
                     print_info(f"使用本地 Chrome: {CHROME_PATH}（跳过 Playwright 浏览器下载）")

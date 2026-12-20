@@ -96,7 +96,7 @@ if __name__ == '__main__':
         # 使用 uvicorn 的 Config 和 Server 类来控制事件循环
         config = uvicorn.Config(
             "web:app",
-            host="0.0.0.0",
+            host=os.environ.get("HOST", "0.0.0.0"),
             port=int(cfg.get("port", 8001)),
             reload=False,
             reload_dirs=reload_dirs,
@@ -113,7 +113,7 @@ if __name__ == '__main__':
         
         asyncio.run(server.serve())
     else:
-        uvicorn.run("web:app", host="0.0.0.0", port=int(cfg.get("port",8001)),
+        uvicorn.run("web:app", host=os.environ.get("HOST", "0.0.0.0"), port=int(cfg.get("port",8001)),
                 reload=AutoReload,
                 reload_dirs=reload_dirs,
                 reload_excludes=['static','data','node_modules','*.pnpm*'],

@@ -193,6 +193,12 @@ async def queue_websocket(websocket: WebSocket, token: Optional[str] = None):
         }
     }
     """
+    # 浏览器 WebSocket 无法携带 Authorization 头；反向代理注入管理员 JWT 时
+    # 从升级请求头回退读取，便于网关免登录部署。
+    if not token:
+        auth_header = websocket.headers.get("authorization", "")
+        if auth_header.lower().startswith("bearer "):
+            token = auth_header.split(" ", 1)[1].strip()
     logger.info(f"[WebSocket] 收到连接请求, token存在: {bool(token)}")
     
     # 验证 token

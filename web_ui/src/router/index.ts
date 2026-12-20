@@ -280,17 +280,8 @@ router.beforeEach(async (to, from, next) => {
     return next()
   }
 
-  const token = localStorage.getItem('token')
-  
-  // 未登录则跳转登录页
-  if (!token) {
-    return next({
-      path: '/login',
-      query: { redirect: to.fullPath } // 保存目标路由用于登录后跳转
-    })
-  }
-
-  // 已登录状态，验证token有效性
+  // 网关部署（nginx 注入管理员 Authorization）下无需本地 token 也可直接验证；
+  // 未注入时 verifyToken 会 401，再跳转登录页。
   try {
     // 确保从正确路径导入verifyToken
     const { verifyToken } = await import('@/api/auth')
